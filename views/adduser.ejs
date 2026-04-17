@@ -1,0 +1,61 @@
+<%- include('layout/header') %>
+    <!-- Form Card -->
+    <div class="card">
+        <div class="card-header">
+            <% if (users && users.id) { %> Update User <% } else { %> Add New User <% } %>
+        </div>
+        <div class="card-body">
+        <% if (users && users.id) { %>
+            <form action="/edit/<%= users.id %>" method="POST" enctype="multipart/form-data">
+        <% } else { %>
+            <form action="#" method="POST" enctype="multipart/form-data">
+        <% } %>
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" name="name" class="form-control" placeholder="Enter name"
+                    value="<%= users ? users.name : '' %>" required>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" placeholder="Enter email"
+                    value="<%= users ? users.email : '' %>" required>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control" placeholder="Enter phone"
+                    value="<%= users ? users.phone : '' %>" required>
+            </div>
+
+            <!-- Image -->
+            <div class="mb-3">
+                <label class="form-label">Select Image</label>
+                <input type="file" name="image" class="form-control">
+                <% if (users && users.image) { %>
+                    <% if (users.image.endsWith('.pdf')) { %>
+                        <embed src="/uploads/<%= users.image %>" type="application/pdf" width="50" height="50">
+                    <% } else { %>
+                        <img src="/uploads/<%= users.image %>" width="50" class="image-thumbnail">
+                    <% } %>
+                <% } %>
+                <input type="hidden" name="old_image" value="<%= users ? users.image : '' %>">
+            </div>
+
+            <!-- Submit -->
+            <% if (users && users.id) { %>
+                <button type="submit" class="btn btn-success w-100">
+                    Update User
+                </button>
+            <% } else { %>
+                <button type="submit" class="btn btn-primary w-100">
+                    Add User
+                </button>
+            <% } %>
+        </form>
+    </div>
+</div>
+<%- include('layout/footer') %>
